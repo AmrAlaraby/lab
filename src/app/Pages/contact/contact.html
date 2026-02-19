@@ -1,0 +1,48 @@
+<div class="contact-page">
+  <main class="contact-card">
+    <h1>Contact Us</h1>
+    <p class="lead">Have a question or feedback? Send us a message.</p>
+
+    <form class="contact-form" autocomplete="off" novalidate>
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" placeholder="Your name" required />
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" placeholder="you@example.com" required />
+      </label>
+
+      <label>
+        <span>Message</span>
+        <textarea name="message" rows="6" placeholder="Write your message..." required></textarea>
+      </label>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Send Message</button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<style>
+  :root{--bg:#f7fbff;--accent:#2563eb;--muted:#6b7280;--card:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#0f172a}
+  .contact-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px}
+  .contact-card{width:100%;max-width:720px;background:linear-gradient(180deg,#fff,#f0f6ff);padding:28px;border-radius:12px;box-shadow:0 10px 30px rgba(16,24,40,0.06);text-align:left}
+  .contact-card h1{margin:0 0 8px;color:var(--accent);font-size:28px}
+  .lead{color:var(--muted);margin:0 0 18px}
+  .contact-form{display:grid;gap:12px}
+  .contact-form label{display:flex;flex-direction:column;font-size:14px;color:#0f172a}
+  .contact-form label span{margin-bottom:6px;font-weight:600}
+  .contact-form input,
+  .contact-form textarea{padding:10px 12px;border-radius:8px;border:1px solid rgba(15,23,42,0.08);background:#fff;color:#0f172a;outline:none;font-size:14px}
+  .contact-form input:focus,
+  .contact-form textarea:focus{box-shadow:0 0 0 4px rgba(37,99,235,0.06);border-color:var(--accent)}
+  .actions{display:flex;justify-content:flex-end;margin-top:6px}
+  .btn{border:1px solid transparent;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+  .btn.primary{background:var(--accent);color:#fff}
+  @media(max-width:700px){.contact-card{padding:20px}}
+</style>

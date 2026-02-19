@@ -1,0 +1,71 @@
+<!-- Toast Container -->
+<div aria-live="polite" aria-atomic="true" class="position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+  @for ( t of toasts; track $index) {
+  <div 
+     
+    class="toast show align-items-center text-bg-{{t.type}} border-0 mb-2" 
+    role="alert" 
+    aria-live="assertive" 
+    aria-atomic="true">
+    <div class="d-flex">
+      <div class="toast-body">
+        {{t.message}}
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="removeToast(t)"></button>
+    </div>
+  </div>}
+</div>
+
+
+
+<form
+  [formGroup]="loginForm"
+  (ngSubmit)="submit()"
+  class="container mt-5 col-md-6"
+>
+
+  <!-- Email -->
+  <div class="mb-3">
+    <label class="form-label">Username</label>
+    <input
+      type="text"
+      class="form-control"
+      formControlName="username"
+      [class.is-invalid]="loginForm.get('username')?.touched && loginForm.get('username')?.invalid"
+    />
+    <div class="invalid-feedback">
+      Enter a valid username 
+    </div>
+  </div>
+
+
+
+  <!-- Password -->
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input
+      type="password"
+      class="form-control"
+      formControlName="password"
+      [class.is-invalid]="loginForm.get('password')?.touched && loginForm.get('password')?.invalid"
+    />
+    <div class="invalid-feedback">
+      Password must be at least 6 characters
+    </div>
+  </div>
+  <div class="text-danger">{{errorMessage}}</div>
+
+
+  <button class="btn btn-success w-100 mb-2" type="submit">
+    Login
+  </button>
+  <button class="btn btn-danger w-100 mb-2" type="reset" (onclick)="ressetForm()">
+    Reset
+  </button>
+
+</form>
+
+
+<!-- @if(showProfile){
+    <app-login-card [userData]="loginForm.value" (close)="closeProfile()"></app-login-card>
+} -->

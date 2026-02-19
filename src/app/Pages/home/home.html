@@ -1,0 +1,57 @@
+<div class="landing">
+  <main class="hero">
+    <div class="hero-inner">
+      <h1>Welcome to MyApp</h1>
+      <p>Simple, fast, and reliable — built for your needs.</p>
+      <div class="cta">
+        <button class="btn primary">Start Free</button>
+        <button class="btn ghost">Learn More</button>
+      </div>
+    </div>
+  </main>
+
+  <section class="features" id="features">
+    <div class="feature">
+      <h3>Easy to Use</h3>
+      <p>Clear UX and fast onboarding so you can focus on what matters.</p>
+    </div>
+    <div class="feature">
+      <h3>Secure</h3>
+      <p>Data protection and privacy built into the core.</p>
+    </div>
+    <div class="feature">
+      <h3>Responsive</h3>
+      <p>Works great on desktop, tablet, and mobile.</p>
+    </div>
+  </section>
+
+</div>
+
+<style>
+  :root{
+    --bg:#f7fbff; --accent:#2563eb; --muted:#6b7280; --card:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#111}
+  .landing{min-height:100vh;display:flex;flex-direction:column}
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;background:transparent}
+  .logo{font-weight:700;color:var(--accent)}
+  .links a{margin-right:16px;color:var(--muted);text-decoration:none}
+  .btn{border:1px solid transparent;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:600}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.ghost{background:transparent;color:var(--accent);border-color:rgba(37,99,235,0.12)}
+  .hero{display:flex;align-items:center;justify-content:center;padding:80px 20px;background:linear-gradient(180deg,#ffffff 0%,#f0f6ff 100%)}
+  .hero-inner{text-align:center;max-width:780px}
+  .hero h1{font-size:40px;margin:0 0 12px;color:#0f172a}
+  .hero p{color:var(--muted);margin:0 0 20px}
+  .cta .btn{margin:0 8px}
+  .features{display:flex;gap:18px;justify-content:center;padding:40px 20px}
+  .feature{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);max-width:300px;text-align:center}
+  .feature h3{margin:0 0 8px}
+  .site-footer{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;margin-top:auto;color:var(--muted);font-size:14px;border-top:1px solid rgba(15,23,42,0.04);background:transparent}
+  @media(max-width:800px){
+    .features{flex-direction:column;align-items:center}
+    .links{display:none}
+    .hero h1{font-size:28px}
+  }
+</style>

@@ -1,0 +1,49 @@
+<div class="overlay-backdrop" (click)="close.emit()">
+  <div class="overlay-content animate-in">
+
+    <!-- Exit Button -->
+    <button class="btn btn-danger exit-btn" (click)="close.emit()">
+      ✕
+    </button>
+
+    <!-- PROFILE CARD -->
+    <div class="card profile-card shadow-lg border-0">
+      <div class="card-body p-4">
+
+        <div class="d-flex align-items-center mb-4">
+          <img
+            src="https://img.freepik.com/premium-vector/default-avatar-profile-icon-gray-placeholder-vector-illustration_514344-14757.jpg?semt=ais_hybrid&w=740&q=80"
+            class="profile-img me-4"
+            width="150px"
+          />
+
+          <div>
+            <h3 class="fw-bold mb-0">{{userData.fullName}}</h3>
+          </div>
+        </div>
+
+        <hr />
+
+        <div class="row g-4">
+          <div class="col-md-6">
+            <div class="info-box">
+              <small>Email</small>
+              <p>{{userData.email}}</p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="info-box">
+              <small>Mobile</small>
+              @for(m of userData.mobile; track $index) {
+              <p>{{m}}</p>
+              }
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

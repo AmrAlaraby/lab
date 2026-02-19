@@ -1,0 +1,55 @@
+<div class="about-page">
+  <main class="about-hero">
+    <h1>About MyApp</h1>
+    <p class="lead">We build simple, fast, and reliable tools that help you get things done.</p>
+  </main>
+
+  <section class="about-content">
+    <h2>Our Mission</h2>
+    <p>To create intuitive software that empowers individuals and teams to move faster with confidence.</p>
+
+    <h2>What We Do</h2>
+    <p>Design and develop lightweight applications with a focus on performance, security, and a pleasant user experience.</p>
+  </section>
+
+  <section class="team">
+    <h2>Team</h2>
+    <div class="members">
+      <div class="member">
+        <div class="avatar">AL</div>
+        <div class="name">Alex Lee</div>
+        <div class="role">Founder &amp; CEO</div>
+      </div>
+      <div class="member">
+        <div class="avatar">SM</div>
+        <div class="name">Sara Miles</div>
+        <div class="role">Product Lead</div>
+      </div>
+      <div class="member">
+        <div class="avatar">JT</div>
+        <div class="name">Jon Torres</div>
+        <div class="role">Lead Engineer</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  :root{--bg:#f7fbff;--accent:#2563eb;--muted:#6b7280;--card:#ffffff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#0f172a}
+  .about-page{padding:40px;max-width:980px;margin:0 auto}
+  .about-hero{text-align:center;padding:40px 20px;background:linear-gradient(180deg,#fff,#f0f6ff);border-radius:12px}
+  .about-hero h1{margin:0;font-size:32px;color:var(--accent)}
+  .lead{color:var(--muted);margin-top:8px}
+  .about-content{margin-top:24px;background:var(--card);padding:20px;border-radius:10px;box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+  .about-content h2{margin:0 0 8px}
+  .about-content p{color:var(--muted);margin:0 0 16px}
+  .team{margin-top:20px}
+  .members{display:flex;gap:12px;flex-wrap:wrap}
+  .member{background:var(--card);padding:12px;border-radius:10px;flex:1 1 160px;text-align:center;box-shadow:0 6px 18px rgba(16,24,40,0.04)}
+  .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#7aa6ff);color:#fff;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;font-weight:700}
+  .name{font-weight:600}
+  .role{color:var(--muted);font-size:13px;margin-top:4px}
+  @media(max-width:700px){.members{flex-direction:column}}
+</style>

@@ -1,0 +1,48 @@
+<div class="container  py-5">
+  <p class="text-muted">{{ date | date: 'fullDate' }}</p>
+  <h1 class="text-center display-1 mb-5">{{ store.name }}</h1>
+
+  <div class="row">
+    <div class="col-4">
+      <img [src]="store.logo" [alt]="store.name" class="img-fluid rounded-circle" />
+    </div>
+    <div class="col-8 d-flex flex-column justify-content-center">
+      <p>owend by :</p>
+      <h2 class="display-4">{{ storeOwner }}</h2>
+    </div>
+    <h3 class="display-6 py-3">Products</h3>
+    <form>
+      <div class="input-group mb-3">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search by name"
+          [(ngModel)]="text"
+          name="search"
+        />
+        <button class="btn btn-outline-secondary" type="button" (click)="search()">Search</button>
+      </div>
+      <!-- <div class="input-group mb-3">
+        <select class="form-select" [(ngModel)]="selectedCategoryId" name="category">
+          <option selected [value]="null">All Categories</option>
+          @for (c of categories; track $index) {
+            <option [value]="c.ID">{{ c.Name }}</option>
+          }
+        </select>
+        <button class="btn btn-outline-secondary" type="button" (click)="filterByCategory()">
+          Filter
+        </button>
+      </div> -->
+    </form>
+    <app-products [searchTerm]="searchTerm" [selectedCategoryId]="selectedCategoryId"></app-products>
+    </div>
+
+    <!-- @if (isShowingDetails) {
+      <app-product-detail-component
+        [product]="selectedProduct"
+        (buyItem)="buy($event)"
+        (close)="closeDetails()"
+      ></app-product-detail-component>
+    } -->
+  </div>
+

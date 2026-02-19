@@ -1,0 +1,119 @@
+
+<form
+  [formGroup]="RegisterationForm"
+  (ngSubmit)="submit()"
+  class="container mt-5 col-md-6"
+>
+
+  <!-- Full Name -->
+  <div class="mb-3">
+    <label class="form-label">Full Name</label>
+    <input
+      type="text"
+      class="form-control"
+      formControlName="fullName"
+      [class.is-invalid]="RegisterationForm.get('fullName')?.touched && RegisterationForm.get('fullName')?.invalid"
+    />
+    <div class="invalid-feedback">
+      Full name is required and minimum 5 characters
+    </div>
+  </div>
+
+  <!-- Email -->
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input
+      type="email"
+      class="form-control"
+      formControlName="email"
+      [class.is-invalid]="RegisterationForm.get('email')?.touched && RegisterationForm.get('email')?.invalid"
+    />
+    <div class="invalid-feedback">
+      Enter a valid email address
+    </div>
+  </div>
+
+  <!-- Mobiles -->
+  <div formArrayName="mobile" class="mb-3">
+    <label class="form-label">Mobile Numbers</label>
+
+
+    @for (item of mobiles.controls; track item;let i =$index ) {
+    <div
+      class="input-group mb-2"
+    >
+      <input
+        class="form-control"
+        placeholder="01xxxxxxxxx"
+        [formControlName]="i"
+        [class.is-invalid]="item.touched && item.invalid"
+      />
+    @if (i > 0) {
+      <button
+        type="button"
+        class="btn btn-danger"
+        (click)="removeMobileFromForm(i)"
+      >
+        Remove
+      </button>
+      }
+
+      <div class="invalid-feedback">
+        Invalid mobile number
+      </div>
+    </div>
+}
+    <button
+      type="button"
+      class="btn btn-outline-primary btn-sm"
+      (click)="addMobileToForm()"
+
+    >
+      + Add another mobile
+    </button>
+  </div>
+
+  <!-- Password -->
+  <div class="mb-3">
+    <label class="form-label">Password</label>
+    <input
+      type="password"
+      class="form-control"
+      formControlName="password"
+      [class.is-invalid]="RegisterationForm.get('password')?.touched && RegisterationForm.get('password')?.invalid"
+    />
+    <div class="invalid-feedback">
+      Password must be at least 6 characters
+    </div>
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="mb-3">
+    <label class="form-label">Confirm Password</label>
+    <input
+      type="password"
+      class="form-control"
+      formControlName="confirmPassword"
+      [class.is-invalid]="
+        RegisterationForm.get('confirmPassword')?.touched &&
+        RegisterationForm.hasError('passwordMismatch')
+      "
+    />
+    <div class="invalid-feedback">
+      Passwords do not match
+    </div>
+  </div>
+
+  <button class="btn btn-success w-100 mb-2" type="submit">
+    Register
+  </button>
+  <button class="btn btn-danger w-100 mb-2" type="reset" (click)="ressetForm()">
+    Reset
+  </button>
+
+</form>
+
+
+@if(showProfile){
+    <app-register-catd [userData]="RegisterationForm.value" (close)="closeProfile()"></app-register-catd>
+}
